@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RajVansh & Team SkyLine™ | Event Host & Community</title>
+    <meta name="description" content="Founder of Team SkyLine™, Live Host, Multi-Instrumentalist, and Songwriter.">
+    
+    <!-- SEO & Open Graph -->
+    <meta property="og:title" content="RajVansh & Team SkyLine™">
+    <meta property="og:description" content="Runs the room, writes the song. The elite team and host behind the biggest desi Discord stages.">
+    <meta property="og:image" content="rajvansh.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* ==========================================================================
+           1. THEME SYSTEM & VARIABLES
+           ========================================================================== */
+        :root {
+            /* Base Structural */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --transition-smooth: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+        }
+
+        /* 🌙 NIGHT SKY (DEFAULT) */
+        [data-theme="night"] {
+            --bg-base: #030712;
+            --bg-gradient: radial-gradient(circle at top right, #1e1b4b 0%, #030712 60%);
+            --primary: #818cf8;
+            --primary-hover: #6366f1;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+            --accent-glow: rgba(129, 140, 248, 0.15);
+        }
+
+        /* ☀️ SKY DAY */
+        [data-theme="day"] {
+            --bg-base: #f8fafc;
+            --bg-gradient: radial-gradient(circle at top right, #e0f2fe 0%, #f1f5f9 60%);
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: rgba(15, 23, 42, 0.05);
+            --accent-glow: rgba(2, 132, 199, 0.1);
+        }
+
+        /* 🌅 SUNSET */
+        [data-theme="sunset"] {
+            --bg-base: #2a0a18;
+            --bg-gradient: radial-gradient(circle at top right, #701a31 0%, #2a0a18 60%);
+            --primary: #fb923c;
+            --primary-hover: #f97316;
+            --text-main: #fff7ed;
+            --text-muted: #ffedd5;
+            --glass-bg: rgba(67, 20, 39, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+            --accent-glow: rgba(251, 146, 60, 0.15);
+        }
+
+        /* 🌌 AURORA */
+        [data-theme="aurora"] {
+            --bg-base: #022c22;
+            --bg-gradient: radial-gradient(circle at top right, #065f46 0%, #022c22 60%);
+            --primary: #34d399;
+            --primary-hover: #10b981;
+            --text-main: #ecfdf5;
+            --text-muted: #a7f3d0;
+            --glass-bg: rgba(2, 59, 45, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+            --accent-glow: rgba(52, 211, 153, 0.15);
+        }
+
+        /* ==========================================================================
+           2. RESET & TYPOGRAPHY
+           ========================================================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.8s ease, color 0.8s ease;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+        h1, h2, h3, h4, h5 { font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+        h1 { font-size: clamp(3rem, 8vw, 6rem); text-transform: uppercase; }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h3 { font-size: 1.5rem; }
+        
+        p { color: var(--text-muted); font-size: 1.125rem; }
+        
+        .eyebrow {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary);
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* ==========================================================================
+           3. LAYOUT & ARCHITECTURE
+           ========================================================================== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-inline: 32px;
+            width: 100%;
+        }
+
+        section { padding-block: 120px; position: relative; z-index: 10; }
+
+        .section-header {
+            margin-bottom: 64px;
+            max-width: 800px;
+        }
+
+        .section-header.text-center {
+            margin-inline: auto;
+            text-align: center;
+        }
+
+        .section-header h2 { margin-bottom: 24px; }
+
+        /* ==========================================================================
+           4. COMPONENTS
+           ========================================================================== */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 12px 40px var(--glass-shadow);
+            border-radius: var(--radius-lg);
+            transition: var(--transition-smooth);
+        }
+
+        .glass:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 16px 50px var(--glass-shadow), 0 0 40px var(--accent-glow);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-bg);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. NAVBAR
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: var(--transition-fast);
+        }
+
+        .nav-links a:hover { color: var(--text-main); }
+
+        .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+        /* Floating Theme Switcher */
+        .theme-switcher {
+            display: flex;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius-full);
+            padding: 4px;
+            border: 1px solid var(--glass-border);
+        }
+
+        [data-theme="day"] .theme-switcher { background: rgba(255,255,255,0.5); }
+
+        .theme-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .theme-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 10px var(--accent-glow);
+        }
+
+        .mobile-menu-btn { display: none; color: var(--text-main); }
+
+        /* ==========================================================================
+           6. HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 120px;
+            position: relative;
+        }
+
+        .hero-content { max-width: 1000px; }
+
+        .hero h1 { margin-bottom: 24px; }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 48px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hero-subtitle span {
+            color: var(--primary);
+        }
+
+        .hero-actions { display: flex; gap: 24px; flex-wrap: wrap; }
+
+        /* Marquee Stats */
+        .marquee-wrapper {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 24px 0;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 64px;
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+            padding-left: 64px;
+        }
+
+        .stat-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .stat-item i { color: var(--primary); }
+
+        /* Background Visuals (Subtle) */
+        .bg-visuals {
+            position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            background: var(--primary);
+        }
+
+        .orb-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+        .orb-2 { width: 400px; height: 400px; bottom: 100px; left: -100px; }
+
+        /* ==========================================================================
+           7. ABOUT & IDENTITY
+           ========================================================================== */
+        .grid-about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+        }
+
+        .about-text h2 { margin-bottom: 24px; }
+        .about-text p { margin-bottom: 24px; font-size: 1.2rem; }
+
+        /* ==========================================================================
+           8. SKILLS (BENTO GRID)
+           ========================================================================== */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: minmax(200px, auto);
+        }
+
+        .bento-item {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bento-item:nth-child(1) { grid-column: span 2; } /* Hosting */
+        .bento-item:nth-child(2) { grid-column: span 1; } /* Guitar */
+        .bento-item:nth-child(3) { grid-column: span 1; } /* Percussion */
+        .bento-item:nth-child(4) { grid-column: span 2; } /* Songwriting */
+        .bento-item:nth-child(5) { grid-column: span 3; display: flex; flex-direction: row; align-items: center; gap: 32px; } /* Community */
+
+        .bento-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .bento-item h3 { margin-bottom: 12px; }
+
+        /* ==========================================================================
+           9. TEAM SKYLINE (THE BACKBONE)
+           ========================================================================== */
+        .team-brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .team-brand-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px var(--accent-glow);
+            margin-bottom: 24px;
+        }
+
+        .team-tier-title {
+            text-align: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin: 48px 0 24px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .team-tier-title::before,
+        .team-tier-title::after {
+            content: '';
+            height: 1px;
+            width: 50px;
+            background: var(--glass-border);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .team-card {
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--glass-border);
+            margin-bottom: 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .team-card:hover .team-avatar {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .team-card h3 { margin-bottom: 4px; font-size: 1.5rem; }
+        .team-role { color: var(--primary); font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+        
+        .discord-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .discord-link:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ==========================================================================
+           10. EXPERIENCE & COMMUNITIES
+           ========================================================================== */
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .exp-card {
+            padding: 48px 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .exp-card h3 { font-size: 2rem; margin: 16px 0 8px 0; }
+        .exp-role-text { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; font-size: 0.875rem;}
+
+        /* ==========================================================================
+           11. MUSIC
+           ========================================================================== */
+        .music-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .music-card {
+            padding: 48px;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .music-card .icon-wrap {
+            flex-shrink: 0;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==========================================================================
+           12. EVENT HOSTING PLANS
+           ========================================================================== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .pricing-card {
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .pricing-card .tier {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 { font-size: 2rem; margin: 8px 0 24px 0; color: var(--primary); }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 24px;
+        }
+
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
+
+        .features-list { flex-grow: 1; margin-bottom: 32px; }
+        
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .features-list li i { color: var(--primary); flex-shrink: 0; margin-top: 2px; }
+
+        /* ==========================================================================
+           13. CTA / FOOTER
+           ========================================================================== */
+        .cta-banner {
+            text-align: center;
+            padding: 100px 32px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.1) 0%, rgba(3, 7, 18, 0) 100%);
+            border: 1px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner h2 { margin-bottom: 24px; }
+        .cta-banner p { max-width: 600px; margin: 0 auto 40px auto; }
+
+        footer {
+            padding: 64px 0;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 120px;
+            text-align: center;
+        }
+
+        .footer-brand { margin-bottom: 24px; display: flex; justify-content: center; align-items: center; gap: 12px; font-weight: 800; font-size: 1.5rem; }
+        .footer-brand img { width: 40px; height: 40px; border-radius: 50%; }
+
+        /* ==========================================================================
+           14. ANIMATIONS
+           ========================================================================== */
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================================================
+           15. RESPONSIVE
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .bento-grid { grid-template-columns: repeat(2, 1fr); }
+            .bento-item:nth-child(5) { grid-column: span 2; flex-direction: column; align-items: flex-start; text-align: left; }
+        }
+
+        @media (max-width: 900px) {
+            .grid-about { grid-template-columns: 1fr; }
+            .about-image { max-width: 500px; margin: 0 auto; }
+            .exp-grid, .music-grid { grid-template-columns: 1fr; }
+            .nav-links, .nav-actions .btn { display: none; }
+            .mobile-menu-btn { display: block; }
+            .theme-switcher { margin-right: 16px; }
+        }
+
+        @media (max-width: 600px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-item { grid-column: span 1 !important; }
+            .hero-actions { flex-direction: column; width: 100%; }
+            .hero-actions .btn { width: 100%; }
+            .marquee-content { gap: 32px; padding-left: 32px; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND VISUALS -->
+    <div class="bg-visuals">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-brand">
+                <img src="sky.gif" alt="Team SkyLine" class="nav-logo">
+                RAJVANSH
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#team">Team SkyLine</a></li>
+                <li><a href="#plans">Host Plans</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Theme Switcher -->
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-set-theme="night" aria-label="Night Theme" title="Night Sky"><i data-lucide="moon"></i></button>
+                    <button class="theme-btn" data-set-theme="day" aria-label="Day Theme" title="Sky Day"><i data-lucide="sun"></i></button>
+                    <button class="theme-btn" data-set-theme="sunset" aria-label="Sunset Theme" title="Sunset"><i data-lucide="sunset"></i></button>
+                    <button class="theme-btn" data-set-theme="aurora" aria-label="Aurora Theme" title="Aurora"><i data-lucide="sparkles"></i></button>
+                </div>
+                
+                <a href="https://discord.gg/KXMqQyM4Da" target="_blank" rel="noopener" class="btn btn-primary">
+                    Book Event
+                </a>
+                
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-content reveal">
+            <span class="eyebrow">Event Host & Artist</span>
+            <h1>RajVansh</h1>
+            <div class="hero-subtitle">
+                Founder of Team SkyLine™ <span>/</span> Live Host <span>/</span> Multi-Instrumentalist <span>/</span> Songwriter
+            </div>
+            
+            <div class="hero-actions">
+                <a href="https://discord.gg/KXMqQyM4Da" target="_blank" class="btn btn-primary">
+                    <i data-lucide="mic"></i> Book For Event
+                </a>
+                <a href="#team" class="btn btn-secondary">
+                    Meet The Team
+                </a>
+            </div>
+        </div>
+
+        <!-- Marquee Stats -->
+        <div class="marquee-wrapper">
+            <div class="marquee-content">
+                <!-- Set 1 -->
+                <div class="stat-item"><i data-lucide="users"></i> 3,000+ SkyLine Members</div>
+                <div class="stat-item"><i data-lucide="mic-2"></i> 100,000+ Largest Event — Ishqzade</div>
+                <div class="stat-item"><i data-lucide="heart"></i> 11,000+ Bewafa Members</div>
+                <div class="stat-item"><i data-lucide="music"></i> 100% Original Music</div>
+                <!-- Set 2 (Duplicate for smooth scroll) -->
+                <div class="stat-item"><i data-lucide="users"></i> 3,000+ SkyLine Members</div>
+                <div class="stat-item"><i data-lucide="mic-2"></i> 100,000+ Largest Event — Ishqzade</div>
+                <div class="stat-item"><i data-lucide="heart"></i> 11,000+ Bewafa Members</div>
+                <div class="stat-item"><i data-lucide="music"></i> 100% Original Music</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container grid-about">
+            <div class="about-image glass reveal">
+                <img src="rajvansh.webp" alt="RajVansh Khurana" loading="lazy">
+            </div>
+            <div class="about-text reveal">
+                <span class="eyebrow">Who is RajVansh</span>
+                <h2>Runs the room.<br>Writes the song.</h2>
+                <p>Rajvansh founded and owns Team SkyLine™, a 3,000+ member Discord server built on the same event standards seen in its own Core, Quantum, and Omega hosting plans — full promotion, live games, and end-to-end event management.</p>
+                <p>Beyond running his own community, he's a sought-after guest host and performer, having taken the stage for Bewafa (11,000+ members) and Ishqzade (100,000+ members) — two of the biggest desi Discord spaces around.</p>
+                <p>He's a trained multi-instrumentalist across guitar and percussion, and in jamming sessions he doesn't just cover songs — he writes his own lyrics and composes his own music from scratch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS (THE LOADOUT) -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Skill Set</span>
+                <h2>The Loadout</h2>
+            </div>
+            
+            <div class="bento-grid reveal">
+                <!-- Hosting -->
+                <div class="glass bento-item">
+                    <div class="bento-icon"><i data-lucide="mic-stage"></i></div>
+                    <div>
+                        <span class="eyebrow" style="font-size: 0.75rem; margin-bottom: 4px;">Stage</span>
+                        <h3>Event Hosting</h3>
+                        <p>MCing, crowd energy, and running 2–2.5+ hour live events end-to-end.</p>
+                    </div>
+                </div>
+                <!-- Guitar -->
+                <div class="glass bento-item">
+                    <div class="bento-icon"><i data-lucide="music-4"></i></div>
+                    <div>
+                        <span class="eyebrow" style="font-size: 0.75rem; margin-bottom: 4px;">Instrument</span>
+                        <h3>Guitar</h3>
+                        <p>Rhythm and lead playing across live sessions and jams.</p>
+                    </div>
+                </div>
+                <!-- Percussion -->
+                <div class="glass bento-item">
+                    <div class="bento-icon"><i data-lucide="drum"></i></div>
+                    <div>
+                        <span class="eyebrow" style="font-size: 0.75rem; margin-bottom: 4px;">Instrument</span>
+                        <h3>Percussion</h3>
+                        <p>Hand percussion and rhythm work that anchors every jam.</p>
+                    </div>
+                </div>
+                <!-- Songwriting -->
+                <div class="glass bento-item">
+                    <div class="bento-icon"><i data-lucide="pen-tool"></i></div>
+                    <div>
+                        <span class="eyebrow" style="font-size: 0.75rem; margin-bottom: 4px;">Craft</span>
+                        <h3>Songwriting</h3>
+                        <p>Writes original lyrics and composes his own tracks — not just covers.</p>
+                    </div>
+                </div>
+                <!-- Community / Ops -->
+                <div class="glass bento-item">
+                    <div class="bento-icon" style="width: 80px; height: 80px; flex-shrink: 0;"><i data-lucide="globe" style="width: 40px; height: 40px;"></i></div>
+                    <div>
+                        <span class="eyebrow" style="font-size: 0.75rem; margin-bottom: 4px;">Ops & Format</span>
+                        <h3>Community Management</h3>
+                        <p>Owns and grows Team SkyLine™ (.gg/KXMqQyM4Da) handling promotion, structure, and member experience while curating open jam circles built around original material.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SKYLINE (THE BACKBONE) -->
+    <section id="team">
+        <div class="container">
+            <div class="section-header text-center reveal">
+                <div class="team-brand-header">
+                    <img src="sky.gif" alt="Team SkyLine™ Logo" class="team-brand-logo">
+                    <span class="eyebrow">The Backbone</span>
+                </div>
+                <h2>Team SkyLine™</h2>
+                <p>The elite management and operations team driving our events, community, and massive live stages.</p>
+            </div>
+
+            <!-- Founder -->
+            <h3 class="team-tier-title reveal">Founder</h3>
+            <div class="team-grid reveal" style="display: flex; justify-content: center;">
+                <div class="glass team-card" style="max-width: 400px; width: 100%;">
+                    <img src="rajvansh.webp" alt="RajVansh Khurana" class="team-avatar">
+                    <h3>RajVansh Khurana</h3>
+                    <div class="team-role">Founder & CEO</div>
+                    <a href="https://discord.com/users/960670341049511977" target="_blank" class="discord-link">
+                        <i data-lucide="message-square" style="width: 16px;"></i> @rajvansh_fr
+                    </a>
+                </div>
+            </div>
+
+            <!-- Owners -->
+            <h3 class="team-tier-title reveal">Owners</h3>
+            <div class="team-grid reveal" style="justify-content: center;">
+                <div class="glass team-card">
+                    <img src="sumit.webp" alt="Sumit" class="team-avatar">
+                    <h3>Sumit</h3>
+                    <div class="team-role">Owner</div>
+                    <a href="https://discord.com/users/725952129084424293" target="_blank" class="discord-link">
+                        <i data-lucide="message-square" style="width: 16px;"></i> @deleted12c
+                    </a>
+                </div>
+                <div class="glass team-card">
+                    <img src="vansh.webp" alt="Vansh" class="team-avatar">
+                    <h3>Vansh</h3>
+                    <div class="team-role">Owner</div>
+                    <a href="https://discord.com/users/582081025056833536" target="_blank" class="discord-link">
+                        <i data-lucide="message-square" style="width: 16px;"></i> @dominat2r
+                    </a>
+                </div>
+            </div>
+
+            <!-- Girl Owners -->
+            <h3 class="team-tier-title reveal">Girl Owners</h3>
+            <div class="team-grid reveal" style="justify-content: center;">
+                <div class="glass team-card">
+                    <img src="muskan.webp" alt="Muskan" class="team-avatar">
+                    <h3>Muskan</h3>
+                    <div class="team-role">Owner</div>
+                    <a href="https://discord.com/users/1378297654475493436" target="_blank" class="discord-link">
+                        <i data-lucide="message-square" style="width: 16px;"></i> @s3xy_cookie
+                    </a>
+                </div>
+                <div class="glass team-card">
+                    <img src="riddhu.webp" alt="Ridhhu" class="team-avatar">
+                    <h3>Ridhhu</h3>
+                    <div class="team-role">Owner</div>
+                    <a href="https://discord.com/users/1433788739544547460" target="_blank" class="discord-link">
+                        <i data-lucide="message-square" style="width: 16px;"></i> @ridhhuu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header reveal" style="text-align: center; margin: 0 auto 64px auto;">
+                <span class="eyebrow">Experience</span>
+                <h2>Where He's Played</h2>
+            </div>
+
+            <div class="exp-grid reveal">
+                <!-- SkyLine -->
+                <div class="glass exp-card">
+                    <span class="eyebrow" style="margin-bottom: 0;">3K+ Members</span>
+                    <h3>SkyLine</h3>
+                    <div class="exp-role-text">Founder & Host</div>
+                    <p>Runs the community's own tiered event plans (Core, Quantum, Omega), covering promotion, games, and full event management.</p>
+                </div>
+                <!-- Bewafa -->
+                <div class="glass exp-card">
+                    <span class="eyebrow" style="margin-bottom: 0;">11K+ Members</span>
+                    <h3>Bewafa</h3>
+                    <div class="exp-role-text">Guest Host</div>
+                    <p>Guest host and performer for one of the larger desi Discord communities, bringing live music and hosting to its events.</p>
+                </div>
+                <!-- Ishqzade -->
+                <div class="glass exp-card">
+                    <span class="eyebrow" style="margin-bottom: 0;">100K+ Members</span>
+                    <h3>Ishqzade</h3>
+                    <div class="exp-role-text">Guest Host</div>
+                    <p>Performed and hosted at one of the largest servers in this space — 100,000+ members strong.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="music" class="music-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Music</span>
+                <h2>Original, Not Cover</h2>
+            </div>
+
+            <div class="music-grid reveal">
+                <div class="glass music-card">
+                    <div class="icon-wrap"><i data-lucide="file-text"></i></div>
+                    <div>
+                        <h3>Self-Written Lyrics</h3>
+                        <p style="margin-top: 12px;">Every jamming session features tracks Rajvansh has written himself — real songwriting, not just performance.</p>
+                    </div>
+                </div>
+                <div class="glass music-card">
+                    <div class="icon-wrap"><i data-lucide="radio"></i></div>
+                    <div>
+                        <h3>Live Composition</h3>
+                        <p style="margin-top: 12px;">Guitar and percussion combine live to build original arrangements on the spot during jam sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENT PLANS -->
+    <section id="plans">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Event Plans</span>
+                <h2>Pick Your Tier</h2>
+                <p>Every Team SkyLine™ event runs on one of these plans — from a quick community game night to a full Legendary production.</p>
+            </div>
+
+            <div class="pricing-grid reveal">
+                <!-- Tier 01 -->
+                <div class="glass pricing-card">
+                    <div class="tier">Tier 01</div>
+                    <h3>Core</h3>
+                    <div class="price">₹999<span>/- UP</span></div>
+                    <ul class="features-list">
+                        <li><i data-lucide="check"></i> Host: Rajvansh</li>
+                        <li><i data-lucide="check"></i> Artist: 2</li>
+                        <li><i data-lucide="check"></i> 1.5 hour event</li>
+                        <li><i data-lucide="check"></i> Invite links</li>
+                        <li><i data-lucide="check"></i> Event promotion</li>
+                        <li><i data-lucide="check"></i> Games</li>
+                        <li><i data-lucide="check"></i> Description & banner</li>
+                    </ul>
+                    <a href="https://discord.gg/KXMqQyM4Da" class="btn btn-secondary" style="width: 100%;">Book Core</a>
+                </div>
+
+                <!-- Tier 02 -->
+                <div class="glass pricing-card" style="border-color: var(--primary); transform: translateY(-10px); box-shadow: 0 20px 40px var(--glass-shadow), 0 0 20px var(--accent-glow);">
+                    <div class="tier" style="color: var(--primary);">Tier 02</div>
+                    <h3>Quantum</h3>
+                    <div class="price">₹1399<span>/- UP</span></div>
+                    <ul class="features-list">
+                        <li><i data-lucide="check"></i> Host: Rajvansh</li>
+                        <li><i data-lucide="check"></i> Artist: 3</li>
+                        <li><i data-lucide="check"></i> 2 hour event</li>
+                        <li><i data-lucide="check"></i> Event promotion</li>
+                        <li><i data-lucide="check"></i> Invite links & Games</li>
+                        <li><i data-lucide="check"></i> Mgmt team</li>
+                        <li><i data-lucide="check"></i> Description & banner</li>
+                        <li><i data-lucide="star"></i> Personal guidance for success</li>
+                    </ul>
+                    <a href="https://discord.gg/KXMqQyM4Da" class="btn btn-primary" style="width: 100%;">Book Quantum</a>
+                </div>
+
+                <!-- Tier 03 -->
+                <div class="glass pricing-card">
+                    <div class="tier">Tier 03</div>
+                    <h3>Omega</h3>
+                    <div class="price">₹1799<span>/- UP</span></div>
+                    <ul class="features-list">
+                        <li><i data-lucide="check"></i> Host: Rajvansh</li>
+                        <li><i data-lucide="check"></i> Artist: 4</li>
+                        <li><i data-lucide="check"></i> 2.5+ hour event</li>
+                        <li><i data-lucide="check"></i> Promo mgmt team</li>
+                        <li><i data-lucide="check"></i> Games & fun activity</li>
+                        <li><i data-lucide="check"></i> Complete blueprint (Dos/Don'ts)</li>
+                        <li><i data-lucide="check"></i> Description & banner</li>
+                        <li><i data-lucide="phone-call"></i> 24/7 support & guidance</li>
+                    </ul>
+                    <a href="https://discord.gg/KXMqQyM4Da" class="btn btn-secondary" style="width: 100%;">Book Omega</a>
+                </div>
+
+                <!-- Tier 04 -->
+                <div class="glass pricing-card">
+                    <div class="tier">Tier 04</div>
+                    <h3>Legendary</h3>
+                    <div class="price">₹2199<span>/- UP</span></div>
+                    <ul class="features-list">
+                        <li><i data-lucide="check"></i> Host: Rajvansh & Rozy (Calm & Energetic vibe)</li>
+                        <li><i data-lucide="check"></i> 2.5+ hour event</li>
+                        <li><i data-lucide="check"></i> Promo mgmt team</li>
+                        <li><i data-lucide="check"></i> Games & fun activity</li>
+                        <li><i data-lucide="check"></i> Complete blueprint (Dos/Don'ts)</li>
+                        <li><i data-lucide="check"></i> Description & banner</li>
+                        <li><i data-lucide="phone-call"></i> 24/7 support & guidance</li>
+                    </ul>
+                    <a href="https://discord.gg/KXMqQyM4Da" class="btn btn-secondary" style="width: 100%;">Book Legendary</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 32px; font-weight: 500;">All plans hosted personally by Rajvansh · Team SkyLine™</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+        <div class="container reveal">
+            <div class="glass cta-banner">
+                <span class="eyebrow">Get In Touch</span>
+                <h2>Book Rajvansh For Your Event</h2>
+                <p>Live hosting, jam sessions, and community collabs — available for events of any size. Join Team SkyLine™ to get started.</p>
+                <a href="https://discord.gg/KXMqQyM4Da" target="_blank" class="btn btn-primary" style="padding: 20px 40px; font-size: 1.1rem;">
+                    Join Team SkyLine™
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">
+                <img src="sky.gif" alt="Team SkyLine Logo">
+                RAJVANSH x TEAM SKYLINE™
+            </div>
+            <p style="margin-bottom: 24px;">Founder · Team SkyLine™ · .gg/KXMqQyM4Da</p>
+            <p style="font-size: 0.875rem; color: var(--text-muted);">&copy; <span id="year"></span> RajVansh & Team SkyLine™. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Footer Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Scroll Reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Theme Switcher Logic
+        const html = document.documentElement;
+        const themeBtns = document.querySelectorAll('.theme-btn');
+        
+        function setTheme(themeName) {
+            html.setAttribute('data-theme', themeName);
+            localStorage.setItem('rajvansh_theme', themeName);
+            
+            // Update active state on buttons
+            themeBtns.forEach(btn => {
+                if(btn.getAttribute('data-set-theme') === themeName) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize Theme
+        const savedTheme = localStorage.getItem('rajvansh_theme') || 'night';
+        setTheme(savedTheme);
+
+        // Theme Button Clicks
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-set-theme');
+                setTheme(theme);
+            });
+        });
+    </script>
+</body>
+</html>
